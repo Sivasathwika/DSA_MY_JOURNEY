@@ -66,7 +66,7 @@ def quick_sort_hoare(a):
     def partition(low, high):
         i = low
         j = high
-        pivot = a[low]
+        pivot = a[(low+high)//2]
 
         while True:
             while a[i] < pivot:
