@@ -12,7 +12,7 @@ d = c.copy()
 d.append(4)
 print(c)
 
-#passign a list into function
+#assign a list into function
 def modify(lst):
     lst.append(99)
 
@@ -64,6 +64,7 @@ q.append(2)
 q.appendleft(0)
 q.pop()
 q.popleft()
+print(q)
 
 
 # LESSON 0.3:  Dicts, Sets, and Frequency Counting
@@ -75,7 +76,7 @@ seen.add(5)        # does nothing, 5 is already there
 print(seen)
 
 print(5 in seen)   # True (O(1) Lookup)
-seen.remove(5)     # removes 5
+seen.remove(5)      # removes 5
 
 print(seen)
 
@@ -106,3 +107,4 @@ print(counts)
 #short way
 from collections import Counter
 counts = Counter(["a","b","a","c","a"])
+print(counts)
