@@ -338,6 +338,42 @@ return dummy.next
 
 3. Empty List: Always check **if head is None: return** before doing any operations
 
+### TIER 5: Trees
+- Binary Tree:
+A binary Tree is a hierarchial data structure where each node has at most to children:
+a left and a right
+
+- Unlike a Doubly Linked List (which has .prev and .next), a TreeNode has .left and .right, and ther eis no pointer back to the parent. You can only traverse downward, starting from the root.
+
+- The TreeNode Class
+class TreeNode:
+    def __init(self, data=None, left=None, right=None):
+        self.data = data
+        self.left = left
+        self.right = right
+
+- Tree Terminology
+
+a. Root: The top node (the only entry point into the tree).
+b. Leaf A node with no children (left == None and right == None).
+c. Subtree: A node and all of its decendants.
+d. Height/Depth: The number of edges from the root to the deepest leaf.
+
+- The three DFS Traversals (Depth First Search)
+
+Because you can only go down, you must use recursion. The only thing that changes is where you put the print statement
+
+Traversal	        Order	                Use Case
+Pre-order	Root -> Left -> Right	Copying a tree, Serialization.
+In-order	Left -> Root -> Right	In a BST, this prints sorted order.
+Post-order	Left -> Right -> Root	Deleting a tree, Bottom-up calculations.
+
+- Time Complexity
+1. Traversal (DFS): O(n) time, where n is the number of nodes. You can visit every node exactly once.
+2. Space: O(h) where h is the height of the tree (because of the recursion stack). In the worst case (a striaght line), it's O(n). In a balanced tree, it's O(log n).
+
+
+
 
 
 
