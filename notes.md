@@ -179,6 +179,169 @@ Write a function is_power_of_two(n) that returns True if a number is a power of 
 - concept: A specific, greedy dynamic programming pattern used for finding the Maximum Subarray Sum
 - logic: Keep a running sum. If the running sum drops below 0, reset it to 0. Track maximum sum seen so far. (O(n) time)
 
+### TIER 4: Linear Data Structures
+
+# 1.Stack
+- concept: A stack is a linear data structure that follows LIFO principle: Last In, First Out.
+ex: Think of a sstack of plates in a cafetria. You can only add a plate to the top, and you cann only take plate from the top. You cannot pull a plate from the middle or the bottom.
+- The Core Operations
+a. Push: Add an element to the top of the stack
+b. Pop: Remove and return the element from the top of the stack
+c. Peek/Top: Look at the top element without removing it.
+d. Is Empty: Check if the stack has no elements.
+- How to implement a stack in python
+In python, you don't need a special class or library. A standard Python list is a perfect Stack.
+Operation	     Python Code	    Time Complexity
+Push	       stack.append(x)	        O(1)
+Pop	           stack.pop()	            O(1)
+Peek	       stack[-1]	            O(1)
+Is Empty	   len(stack) == 0          O(1)
+               (or) not stack	
+Size	       len(stack)	            O(1)
+
+Note: NEVER use stack.pop(0) or stack.insert(0, x) for a stack.
+      That is O(n) time because Python has to shift all other elements in memory. 
+      Stack must operate at the end of the list.
+- When do we use a Stack in interview?
+Stacks ae used whenever you need to process things in reverse order, or when you need to rememberr the most recent state.
+- Common Use Cases
+a. Matching Pairs: Parentheses matching, HTML tag validation.\
+b. Undo / Redo: The Ctrl+Z feature in text editors
+c. Browser History: The "Back" button (you go back to the most recently visited page)
+d. Function Calls: The "Call Stack" in programming.
+e. Monotonic Stack: Finding the "Next Greater Element" (a very common leetcode pattern)
+
+# 2.Queue
+- concept: Queue follows FIFO(First In, First Out). Think of a line at a coffee shop. The first person in line gets served first.
+- The python way: You cannot use a standard list for a queue. Why? Because removing from the front of a list arr.pop(0) is O(n) time (Python has to shift every otehr element to the left).
+Instead, you use collections.deque (double-endedd queue), which gives O(1) time for adding/removing from both ends.
+- The Core Operations
+a. Enqueue (add to back): queue.append(x)
+b. Dequeue (remove from front): queue.popleft()
+c. Peek Front: queue[0]
+d. Is Empty: len(queue) == 0 or not queue
+- The classic Queue Problem: Implement a Queue using Stacks
+LeetCode 232: Implement a Queue using two Stacks.
+
+# 3.Linked Lists
+- concept: 
+a. Python Lists(Dynamic Arrays): The pointers are stored contingously (next to each other in a solid block of memory). This makes indexing arr[i] O(1), but inserting at the front requires shifting all pointers (O(n)).
+b. Linked Lists: The nodes are scattered all over memory. The only way to find the next node is to follow the next pointer. Access is O(n), but inserting/deleting is O(1) if you already have the pointer.
+
+- The Node class (Python)
+class ListNode:
+    def __init__(self, val=0, next=None):
+        self.val = val
+        self.next = next
+
+- The 3 Types of Linked Lists
+a. Singly Linked List: A -> B -> C -> None. (One direction)
+b. Doubly Linked List: A <-> B <-> C. (Nodes have both next and prev pointers).
+c. Circular Linked List: A -> B -> C -> A. (The last node points back to the head, no None).
+
+- Core Operations & Time Complexity
+a. Access list[i]: O(n). You must walk from the head
+b. Insert at Head: O(1). Point new node to old head
+c. Insert at Tail: O(n). Walk to the end, unless you keep a tail pointer
+d. Delete a Node: O(n). Find it, then change the prev.next pointer
+
+- The "Dummy Node" Trick (Very Important)
+When you need to delete the first node or merge two lists, the head might change. This causes messy **if head is None** checks.
+The trick: Create a fake node called **dummy** and point it to the head. Build your list after the dummy. At the end, return dummy.next.
+
+dummy = ListNode(0)
+dummy.next = head
+# ... do work ...
+return dummy.next
+
+- Interview Questions:
+1. Traversal (The Base Loop):
+itr = head
+while itr:
+    print(itr.data)
+    itr = itr.next
+
+2. The Dummy Node Trick
+Use this when the head might change (e.g, removing elements). It prevents messy **if head is None** checks.
+
+dummy = Node(None, head)
+itr = dummy
+while itr.next:
+    if itr.next.data == target:
+        itr.next = itr.next.next  # Skip the node
+    else:
+        itr = itr.next
+return dummy.next
+
+3. Reverse a Linked List (3 pointers)
+You must reverse the arrows as you walk forward
+
+prev = None
+curr = self.head
+while curr:
+    next_node = curr.next
+    curr.next = prev
+    prev = curr
+    curr = next_node
+
+self.head = prev
+
+4. Floyd's Cyce Detection (Fast & Slow)
+Detects if there is a loop using O(1) space.
+
+slow = self.head
+fast = self.head
+while fast and fast.next:
+    slow = slow.next
+    fast = fast.next.next
+    if slow == fast
+        return True      # Cycle detected
+return False
+
+5. Find the Middle Node
+Using the same Fast & Slow pointers. When fast reaches the end, slow is exactly in the middle.
+
+slow = self.head
+fast = self.head
+
+while fast and fast.next:
+    slow = slow.next
+    fast = fast.next.next
+
+return slow   # This is the middle node
+
+6. Merge Two sorted Lists
+Using the Dummy Node trick to build a new merges list
+
+dummy = Node()
+itr = dummy
+
+while list1 and list2:
+    if list1.data <= list2.data:
+        itr.next = list1
+        list1 = list1.next
+    else:
+        itr.next = list2
+        list2 = list2.next
+    itr = itr.next
+
+itr.next  = list1 if list1 else list2
+return dummy.next
+
+- The Gotchas (Common Bugs)
+1. while itr: vs while itr.next:
+    Use while itr: if you need to process the last node
+    Use while itr.next: if you need to stop before the last node(e.g, to delete the last node, or append to the end)
+
+2. Losing the rest of the list:
+    If you do curr.next = prev before next_node = curr.next, you lose the rest of the list forever. Always save first
+
+3. Empty List: Always check **if head is None: return** before doing any operations
+
+
+
+
+
 
 
 
